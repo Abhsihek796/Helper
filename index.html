@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Discord Staff Application</title>
+    <style>
+        :root {
+            --bg-color: #2f3136;
+            --container-bg: #36393f;
+            --text-color: #dcddde;
+            --accent-color: #5865F2; /* Discord Blurple */
+            --accent-hover: #4752C4;
+            --input-bg: #202225;
+            --input-border: #222428;
+            --success-color: #43b581;
+            --section-title: #faa61a; /* Discord Orange Gold */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .apply-container {
+            background-color: var(--container-bg);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 750px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #b9bbbe;
+            line-height: 1.4;
+        }
+
+        .notice-box {
+            background-color: rgba(88, 101, 242, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 0 4px 4px 0;
+            font-size: 14px;
+            color: #b9bbbe;
+            line-height: 1.5;
+        }
+
+        .section-divider {
+            grid-column: span 2;
+            color: var(--section-title);
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 25px 0 10px 0;
+            border-bottom: 1px solid #4f545c;
+            padding-bottom: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #b9bbbe;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 15px;
+            transition: border 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .btn-submit {
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 4px;
+            width: 100%;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            margin-top: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .required {
+            color: #f04747;
+        }
+
+        #statusMessage {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width, .section-divider {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="apply-container">
+    <div class="header">
+        <h1>Helper Team Application</h1>
+        <p>This is a detailed review process. Only serious, dedicated candidates will be chosen.</p>
+    </div>
+
+    <div class="notice-box">
+        ⚠️ <strong>CRITICAL RULE:</strong> All accepted applicants start directly as a <strong>Helper</strong>. Your performance during this trial period dictates whether you get promoted to permanent Chat Staff or VC Staff. Low effort or incomplete responses will be instantly ignored.
+    </div>
+
+    <form id="staffAppForm">
+        <div class="form-grid">
+            
+            <!-- SECTION 1: IDENTITY -->
+            <div class="section-divider">📋 Section 1: User Profile</div>
+
+            <div class="form-group">
+                <label for="discordTag">Discord Username <span class="required">*</span></label>
+                <input type="text" id="discordTag" placeholder="e.g. username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="discordId">Discord User ID (18-digit number) <span class="required">*</span></label>
+                <input type="text" id="discordId" placeholder="e.g. 748392019485736281" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Your Age <span class="required">*</span></label>
+                <input type="number" id="age" min="13" max="100" placeholder="Enter your age" required>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Desired Promotion Track <span class="required">*</span></label>
+                <select id="role" required>
+                    <option value="" disabled selected>Select a target staff path</option>
+                    <option value="Helper ➔ VC Staff">Voice Chat (VC) Staff Track</option>
+                    <option value="Helper ➔ Chat Staff">General Chat Staff Track</option>
+                </select>
+            </div>
+
+            <!-- SECTION 2: LOGISTICS -->
+            <div class="section-divider">🌍 Section 2: Availability & Experience</div>
+ 
+            <div class="form-group">
+                <label for="timezone">Your Timezone <span class="required">*</span></label>
+                <input type="text" id="timezone" placeholder="e.g. GMT+5:45" required>
+            </div>
+
+            <div class="form-group">
+                <label for="activity">Weekly Schedule / Active Hours <span class="required">*</span></label>
+                <input type="text" id="activity" placeholder="e.g. 6 days a week, 3-4 hours daily" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="experience">Detail your previous staff or moderation background: <span class="required">*</span></label>
+                <textarea id="experience" placeholder="List the types of servers you have managed, commands you know, or work you've done..." required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="timeManagement">If school, exams, or life gets busy, how will you make sure you don't disappear without notice? <span class="required">*</span></label>
+                <textarea id="timeManagement" placeholder="Explain how you communicate your inactivity or balance your time..." required></textarea>
+            </div>
+
+            <!-- SECTION 3: VISION & JUDGMENT -->
+            <div class="section-divider">⚔️ Section 3: Severe Judgment & Scenarios</div>
+
+            <div class="form-group full-width">
+                <label for="ruleInsight">Which rule in our server is the most critical, and why do you think so? <span class="required">*</span></label>
+                <textarea id="ruleInsight" placeholder="Share your perspective on maintaining order..." required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="improvement">What is one thing our server lacks right now, and how will your presence fix it? <span class="required">*</span></label>
+                <textarea id="improvement" placeholder="What value do you bring immediately?" required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="scenarioGeneral">Scenario 1: Chat/VC goes chaotic with raids, links, or heavy toxicity, and no High-Ranks are online. Step-by-step, what do you do? <span class="required">*</span></label>
+                <textarea id="scenarioGeneral" placeholder="Explain your immediate containment method as a Helper..." required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="scenarioFriend">Scenario 2: A close friend of yours on the server begins breaking rules and mocking members. How do you handle them? <span class="required">*</span></label>
+                <textarea id="scenarioFriend" placeholder="Will you show bias, or will you take appropriate staff action? Explain..." required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="scenarioAbuse">Scenario 3: A member is raging at you in chat, calling you slurs, and claiming you are a corrupt staff member. How do you respond? <span class="required">*</span></label>
+                <textarea id="scenarioAbuse" placeholder="How do you handle your temper and keep professional?" required></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="whyChoose">Final Statement: Why should we pick you over 50 other applicants? <span class="required">*</span></label>
+                <textarea id="whyChoose" placeholder="Make your final case to the management team..." required></textarea>
+            </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn-submit" id="submitBtn">Submit Secure Application</button>
+        <div id="statusMessage"></div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('staffAppForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const statusMessage = document.getElementById('statusMessage');
+        
+        // Paste your actual Discord Webhook URL below!
+        const webhookUrl = "https://discord.com/api/webhooks/1532119892856275086/UJcVT6_XxM6zV5QzB2fhAytVh8sPrLPMdomMkJl4QtSA8zDtpzkYVAIBAFUDYB37mbDY";
+
+        if(webhookUrl === "https://discord.com/api/webhooks/1532119892856275086/UJcVT6_XxM6zV5QzB2fhAytVh8sPrLPMdomMkJl4QtSA8zDtpzkYVAIBAFUDYB37mbDY") {
+            alert("Oops! You forgot to paste your Webhook URL inside the code script!");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Processing & Uploading...";
+
+        // Collect all values
+        const data = {
+            tag: document.getElementById('discordTag').value,
+            id: document.getElementById('discordId').value,
+            age: document.getElementById('age').value,
+            role: document.getElementById('role').value,
+            tz: document.getElementById('timezone').value,
+            active: document.getElementById('activity').value,
+            exp: document.getElementById('experience').value,
+            timeMgmt: document.getElementById('timeManagement').value,
+            ruleIn: document.getElementById('ruleInsight').value,
+            improve: document.getElementById('improvement').value,
+            scen1: document.getElementById('scenarioGeneral').value,
+            scen2: document.getElementById('scenarioFriend').value,
+            scen3: document.getElementById('scenarioAbuse').value,
+            why: document.getElementById('whyChoose').value
+        };
+
+        // Construct 2 clean layout embeds to completely avoid Discord's character limits per block!
+        const requestBody = {
+            username: "Master Recruitment Terminal",
+            avatar_url: "https://i.imgur.com/wSTFkRM.png",
+            embeds: [
+                {
+                    title: "📥 COMPREHENSIVE HELPER APPLICATION (Part 1)",
+                    description: `**Applicant:** \`${data.tag}\`\n**User ID:** \`${data.id}\``,
+                    color: 16426506, // Deep Vibrant Gold/Orange
+                    fields: [
+                        { name: "🎂 Age", value: data.age, inline: true },
+                        { name: "⚡ Requested Target Track", value: `**${data.role}**`, inline: true },
+                        { name: "🌍 Timezone", value: data.tz, inline: true },
+                        { name: "📅 Stated Availability Hours", value: data.active, inline: false },
+                        { name: "💼 Staff History & Experience", value: data.exp, inline: false },
+                        { name: "⏳ Inactivity & Life Balance Strategy", value: data.timeMgmt, inline: false },
+                        { name: "📜 Critical Rule Assessment", value: data.ruleIn, inline: false }
+                    ]
+                },
+                {
+                    title: "📥 APPLICATION ANSWERS (Part 2 - Scenarios)",
+                    color: 16426506,
+                    fields: [
+                        { name: "🚀 Server Deficiency Vision", value: data.improve, inline: false },
+                        { name: "🛡️ Scenario 1 (No High-Ranks / Chaos)", value: data.scen1, inline: false },
+                        { name: "👥 Scenario 2 (Handling Toxic Friend)", value: data.scen2, inline: false },
+                        { name: "🔥 Scenario 3 (Falsely Accused / Keeping Cool)", value: data.scen3, inline: false },
+                        { name: "❓ Absolute Final Reason to Choose", value: data.why, inline: false }
+                    ],
+                    timestamp: new Date().toISOString(),
+                    footer: { text: "System Tier: Ultimate Application Review" }
+                }
+            ]
+        };
+
+        fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(requestBody)
+        })
+        .then(response => {
+            if (response.ok) {
+                statusMessage.style.display = "block";
+                statusMessage.style.backgroundColor = "var(--success-color)";
+                statusMessage.style.color = "#fff";
+                statusMessage.innerText = "Application fully transmitted. Your layout is now resting in staff log logs!";
+                document.getElementById('staffAppForm').reset();
+            } else {
+                throw new Error('Server Hook Rejected');
+            }
+        })
+        .catch(error => {
+            statusMessage.style.display = "block";
+            statusMessage.style.backgroundColor = "#f04747";
+            statusMessage.style.color = "#fff";
+            statusMessage.innerText = "Failed connection. Verify your exact Discord webhook settings.";
+            console.error(error);
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Submit Secure Application";
+        });
+    });
+</script>
+
+</body>
+</html>
